@@ -1,0 +1,79 @@
+Experiment: 50 POST /exams requests, BOOKING_FAILURE_RATE=0.3 (seed 2026), timeout 1.0 s, MAX_RETRIES=3, backoff base 0.5 s
+
+| # | Exam ID | HTTP | Attempts | Retries | Retry then success | Time (ms) | Request ID |
+|---|---------|------|----------|---------|--------------------|-----------|------------|
+| 1 | EXAM-1000 | 201 | 4 | 1 | yes | 647 | 0770d499-c193-4bfd-ba23-eebb29577a7f |
+| 2 | EXAM-1001 | 201 | 5 | 2 | yes | 1646 | c3dc2ef9-dfe3-4d45-9515-7649060375be |
+| 3 | EXAM-1002 | 201 | 3 | 0 | no | 101 | 5781785b-e9d8-4e46-9257-8702899f5adc |
+| 4 | EXAM-1003 | 201 | 4 | 1 | yes | 626 | 7b99467e-1dc2-4594-a5f6-53a6c8f21fe2 |
+| 5 | EXAM-1004 | 201 | 4 | 1 | yes | 643 | 312d0021-480b-4ed5-8176-aefc761b8b99 |
+| 6 | EXAM-1005 | 201 | 5 | 2 | yes | 1624 | 66964282-3508-4083-b6cf-39b6491cfc88 |
+| 7 | EXAM-1006 | 201 | 3 | 0 | no | 128 | a8282fcf-97bd-4a50-a9d8-992209551386 |
+| 8 | EXAM-1007 | 201 | 4 | 1 | yes | 616 | 01e08b4c-ff9f-41ae-914e-ee7e1f28980a |
+| 9 | EXAM-1008 | 201 | 4 | 1 | yes | 672 | f1803ab5-5c66-4cad-8803-bf84392ffebd |
+| 10 | EXAM-1009 | 201 | 4 | 1 | yes | 649 | 950b602f-ddf9-47af-a9eb-0406b6561330 |
+| 11 | EXAM-1010 | 201 | 3 | 0 | no | 380 | 7e8b4ee0-f6be-4fae-b7a3-a5dcf790feb8 |
+| 12 | EXAM-1011 | 201 | 4 | 1 | yes | 773 | d6edba5a-7d4f-470f-9805-e55e0564fbe1 |
+| 13 | EXAM-1012 | 201 | 3 | 0 | no | 163 | 3dcbaa74-a437-4ed2-8fde-e60668ccbf19 |
+| 14 | EXAM-1013 | 201 | 4 | 1 | yes | 713 | 782fc016-af95-49dd-af26-cd52dd7673a8 |
+| 15 | EXAM-1014 | 502 | 5 | 3 | no | 3699 | 53948ba7-fced-43e9-8769-95b32728374e |
+| 16 | EXAM-1015 | 201 | 4 | 1 | yes | 740 | 6c6d4d03-a0c9-4a9b-aba6-fc1586a27c13 |
+| 17 | EXAM-1016 | 201 | 4 | 1 | yes | 639 | bff92c39-389d-4a51-a8b9-8a02eddb12e1 |
+| 18 | EXAM-1017 | 201 | 3 | 0 | no | 89 | ab91b2b9-4633-45d5-90d6-253937da0c54 |
+| 19 | EXAM-1018 | 201 | 3 | 0 | no | 166 | 55fc2b61-12b4-4ed7-a10f-dfc754be97fa |
+| 20 | EXAM-1019 | 201 | 3 | 0 | no | 90 | 44983283-2200-4e31-acb1-f6e7c278a9d2 |
+| 21 | EXAM-1020 | 201 | 3 | 0 | no | 100 | 1c96f3a4-fe37-444f-8411-35bb15124272 |
+| 22 | EXAM-1021 | 201 | 6 | 3 | yes | 3663 | b076cc7a-a7bd-4f22-9307-ca49010e7b9b |
+| 23 | EXAM-1022 | 201 | 3 | 0 | no | 112 | 7826cf5c-d85e-40ba-a83f-b0857672a6b6 |
+| 24 | EXAM-1023 | 201 | 4 | 1 | yes | 630 | 20d1d436-e08e-428c-a8da-f3edd1f28150 |
+| 25 | EXAM-1024 | 201 | 3 | 0 | no | 94 | dcf77aa6-c527-48e1-907a-50160b267cdd |
+| 26 | EXAM-1025 | 201 | 3 | 0 | no | 88 | 85cc322c-dd18-406a-98b9-61d6d68b09bf |
+| 27 | EXAM-1026 | 201 | 4 | 1 | yes | 641 | 045a396b-be69-476d-852b-40d9d3da847b |
+| 28 | EXAM-1027 | 201 | 3 | 0 | no | 86 | 5fd0b0d7-ea3d-42b3-9ea9-3689f222fba8 |
+| 29 | EXAM-1028 | 201 | 3 | 0 | no | 82 | 4df44499-8fa5-4948-a64b-7afd58e30748 |
+| 30 | EXAM-1029 | 201 | 6 | 3 | yes | 2158 | 718ee5a2-33db-45fa-be73-45dd39af2498 |
+| 31 | EXAM-1030 | 201 | 5 | 2 | yes | 1648 | 70b1e1c2-16d0-4522-99a4-efe4b55df4ea |
+| 32 | EXAM-1031 | 201 | 5 | 2 | yes | 1177 | 88293ee7-2640-4edd-98fa-bd2453213ca8 |
+| 33 | EXAM-1032 | 201 | 3 | 0 | no | 129 | 7ccbdf04-5880-476c-9121-566df5d7ecb0 |
+| 34 | EXAM-1033 | 201 | 4 | 1 | yes | 631 | e51caf94-30f9-4643-bc07-81bf26ba5606 |
+| 35 | EXAM-1034 | 201 | 3 | 0 | no | 85 | 9e2c5e91-af89-4b6a-a0f6-3ee456e774f7 |
+| 36 | EXAM-1035 | 201 | 5 | 2 | yes | 1644 | 7556e336-b50a-44c2-a70e-fe8beb75409b |
+| 37 | EXAM-1036 | 201 | 4 | 1 | yes | 633 | 31493303-b921-4957-a57f-dcf685090602 |
+| 38 | EXAM-1037 | 201 | 3 | 0 | no | 127 | d1645d1d-e367-4bfe-920d-9cc839dba0a5 |
+| 39 | EXAM-1038 | 201 | 3 | 0 | no | 119 | 9d12f778-31e1-46c8-b858-7730d7c5f758 |
+| 40 | EXAM-1039 | 201 | 7 | 4 | yes | 4223 | 85caf24a-b26e-46f1-95fb-b1f1b95e131e |
+| 41 | EXAM-1040 | 201 | 4 | 1 | yes | 662 | 6fa6004f-d08f-48f7-b08b-026dfd7a22ec |
+| 42 | EXAM-1041 | 201 | 3 | 0 | no | 145 | e4137515-8756-432a-ab36-320a4de76219 |
+| 43 | EXAM-1042 | 201 | 4 | 1 | yes | 624 | 01f21392-1b49-48e5-bfb2-b5ae9a19fcab |
+| 44 | EXAM-1043 | 201 | 4 | 1 | yes | 644 | 5190ca4e-ee27-4a95-917f-dd9c6a541f5e |
+| 45 | EXAM-1044 | 201 | 4 | 1 | yes | 581 | 96e1eef6-2ffe-4298-bd1f-5374eaa9ab7e |
+| 46 | EXAM-1045 | 201 | 5 | 2 | yes | 1154 | 7de338d0-272b-438d-ae66-1538da821576 |
+| 47 | EXAM-1046 | 201 | 4 | 1 | yes | 612 | d44881fd-5f97-4024-bde8-4df486c2b0f7 |
+| 48 | EXAM-1047 | 201 | 4 | 1 | yes | 609 | 7a4aa3a3-1859-4971-aaca-2e6250fed95c |
+| 49 | EXAM-1048 | 201 | 4 | 1 | yes | 654 | f42ffec2-6674-41a9-8a96-75bbf95ba7d4 |
+| 50 | EXAM-1049 | 201 | 3 | 0 | no | 90 | a198ed4d-d48a-4315-842c-eba0d4f61aa3 |
+
+Final statuses: {201: 49, 502: 1}
+Booking-service calls where a failure could be injected: 195
+Failures actually injected: 47 (observed rate 0.241, configured 0.3)
+Requests that succeeded only after at least one retry: 30
+Requests with at least one retry: 31
+p50 response time (nearest-rank, all 50 requests): 626 ms
+p95 response time (nearest-rank, all 50 requests): 3663 ms
+Slowest / fastest: 4223 ms / 82 ms
+
+Cross-service trace of request 0770d499-c193-4bfd-ba23-eebb29577a7f (exam EXAM-1000, HTTP 201, 4 attempts, 1 retries, 647 ms), sorted by timestamp:
+{"ts": "2026-12-03T12:47:21.971Z", "level": "WARNING", "service": "booking-service", "event": "failure_injected", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "method": "GET", "path": "/bookings/exam-EXAM-1000", "status_code": 500, "failure_rate": 0.3}
+{"ts": "2026-12-03T12:47:21.973Z", "level": "ERROR", "service": "booking-service", "event": "http_request", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "method": "GET", "path": "/bookings/exam-EXAM-1000", "status_code": 500, "duration_ms": 3.8}
+{"ts": "2026-12-03T12:47:21.977Z", "level": "WARNING", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "operation": "GET /bookings/exam-EXAM-1000", "attempt_number": 1, "max_attempts": 4, "outcome": "failed", "failure_reason": "upstream_5xx", "upstream_status": 500, "error_type": null, "duration_ms": 18.6}
+{"ts": "2026-12-03T12:47:21.983Z", "level": "WARNING", "service": "exam-scheduler", "event": "retry_scheduled", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "operation": "GET /bookings/exam-EXAM-1000", "attempt_number": 1, "next_attempt_number": 2, "failure_reason": "upstream_5xx", "backoff_seconds": 0.5}
+{"ts": "2026-12-03T12:47:22.507Z", "level": "INFO", "service": "booking-service", "event": "http_request", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "method": "GET", "path": "/bookings/exam-EXAM-1000", "status_code": 404, "duration_ms": 6.3}
+{"ts": "2026-12-03T12:47:22.511Z", "level": "INFO", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "operation": "GET /bookings/exam-EXAM-1000", "attempt_number": 2, "max_attempts": 4, "outcome": "response", "status_code": 404, "duration_ms": 14.1}
+{"ts": "2026-12-03T12:47:22.521Z", "level": "INFO", "service": "booking-service", "event": "http_request", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "method": "GET", "path": "/rooms", "status_code": 200, "duration_ms": 6.0}
+{"ts": "2026-12-03T12:47:22.524Z", "level": "INFO", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "operation": "GET /rooms", "attempt_number": 1, "max_attempts": 4, "outcome": "response", "status_code": 200, "duration_ms": 13.4}
+{"ts": "2026-12-03T12:47:22.542Z", "level": "INFO", "service": "booking-service", "event": "booking_created", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "booking_id": "exam-EXAM-1000", "room_id": "R40a"}
+{"ts": "2026-12-03T12:47:22.545Z", "level": "INFO", "service": "booking-service", "event": "http_request", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "method": "PUT", "path": "/bookings/exam-EXAM-1000", "status_code": 201, "duration_ms": 17.2}
+{"ts": "2026-12-03T12:47:22.551Z", "level": "INFO", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "operation": "PUT /bookings/exam-EXAM-1000", "attempt_number": 1, "max_attempts": 4, "outcome": "response", "status_code": 201, "duration_ms": 25.9}
+{"ts": "2026-12-03T12:47:22.551Z", "level": "INFO", "service": "exam-scheduler", "event": "booking_confirmed", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "exam_id": "EXAM-1000", "booking_id": "exam-EXAM-1000", "room_id": "R40a", "booking_status": 201}
+{"ts": "2026-12-03T12:47:22.551Z", "level": "INFO", "service": "exam-scheduler", "event": "exam_result", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "exam_id": "EXAM-1000", "status_code": 201, "attempts_total": 4, "retries_used": 1}
+{"ts": "2026-12-03T12:47:22.553Z", "level": "INFO", "service": "exam-scheduler", "event": "http_request", "request_id": "0770d499-c193-4bfd-ba23-eebb29577a7f", "method": "POST", "path": "/exams", "status_code": 201, "duration_ms": 597.1}
