@@ -1,0 +1,50 @@
+CSV: exams_sample.csv, 32 exams. Client timeout 1.0 s, 3 retries, backoff 0.5 s. Counts are FINAL OUTCOMES PER EXAM (one per exam per client run), not HTTP calls.
+
+=== E0 baseline (no faults) ===
+exit code 0; final outcomes: {'new': 32, 'recovered': 0, 'replayed': 0, 'rejected': 0, 'unknown': 0}
+authoritative state: {'bookings': 32, 'distinct_exams': 32, 'max_bookings_per_exam': 1, 'saved_idempotency_results': 32}
+| Layer and unit | Samples | p50 (ms) | p95 (ms) |
+|---|---|---|---|
+| Client (exams.py, per exam, incl. retries/backoff) | 32 | 74.1 | 116.0 |
+| Exam Scheduler (POST /exams, per exam, summed over its HTTP attempts) | 32 | 70.8 | 112.5 |
+| Room Booking Service (per exam, summed; replays have none) | 32 | 25.4 | 36.1 |
+| Exam Scheduler, per HTTP attempt | 32 | 70.8 | 112.5 |
+| Room Booking Service, per HTTP attempt | 112 | 6.0 | 15.7 |
+
+=== E1 interrupt and resume ===
+Run 1: CLI process killed after 16 exams had printed a result (of 32). Bookings existing after the kill: 17 (difference = requests that were in flight and still completed on the server).
+Run 1 outcomes: {'new': 16, 'recovered': 0, 'replayed': 0, 'rejected': 0, 'unknown': 0}
+Run 2 (same file, same keys) exit 0; outcomes: {'new': 15, 'recovered': 0, 'replayed': 17, 'rejected': 0, 'unknown': 0}
+authoritative state after resume: {'bookings': 32, 'distinct_exams': 32, 'max_bookings_per_exam': 1, 'saved_idempotency_results': 32}
+
+=== E2 lost first replies (scheduler withholds 6 s, LOSE_FIRST_REPLY_PERCENT=50) ===
+exit code 0; final outcomes: {'new': 32, 'recovered': 9, 'replayed': 0, 'rejected': 0, 'unknown': 0}
+replies lost after commit (scheduler events reply_lost_simulated): 9
+authoritative state: {'bookings': 32, 'distinct_exams': 32, 'max_bookings_per_exam': 1, 'saved_idempotency_results': 32}
+| Layer and unit | Samples | p50 (ms) | p95 (ms) |
+|---|---|---|---|
+| Client (exams.py, per exam, incl. retries/backoff) | 32 | 90.4 | 1535.9 |
+| Exam Scheduler (POST /exams, per exam, summed over its HTTP attempts) | 32 | 87.6 | 125.5 |
+| Room Booking Service (per exam, summed; replays have none) | 32 | 25.9 | 40.2 |
+| Exam Scheduler, per HTTP attempt | 41 | 76.9 | 116.6 |
+| Room Booking Service, per HTTP attempt | 112 | 6.3 | 15.3 |
+
+Trace of exam EXAM-109 (key lab5-exam-EXAM-109, request 1573b520-1d9e-44a3-8a27-a677981ccb47), all three components, sorted by timestamp:
+{"timestamp": "2026-12-14T14:06:09.038Z", "level": "INFO", "service": "booking-service", "event": "http_request", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "GET /bookings/exam-EXAM-109", "method": "GET", "path": "/bookings/exam-EXAM-109", "status_code": 404, "duration_ms": 6.5, "outcome": "rejected"}
+{"timestamp": "2026-12-14T14:06:09.041Z", "level": "INFO", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "GET /bookings/exam-EXAM-109", "attempt_number": 1, "max_attempts": 4, "outcome": "response", "status_code": 404, "duration_ms": 13.6}
+{"timestamp": "2026-12-14T14:06:09.047Z", "level": "INFO", "service": "booking-service", "event": "http_request", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "idempotency_key": "lab5-exam-EXAM-109", "operation": "GET /rooms", "method": "GET", "path": "/rooms", "status_code": 200, "duration_ms": 3.7, "outcome": "success"}
+{"timestamp": "2026-12-14T14:06:09.050Z", "level": "INFO", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "GET /rooms", "attempt_number": 1, "max_attempts": 4, "outcome": "response", "status_code": 200, "duration_ms": 9.5}
+{"timestamp": "2026-12-14T14:06:09.064Z", "level": "INFO", "service": "booking-service", "event": "booking_created", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "booking_id": "exam-EXAM-109", "room_id": "R20"}
+{"timestamp": "2026-12-14T14:06:09.067Z", "level": "INFO", "service": "booking-service", "event": "http_request", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "PUT /bookings/exam-EXAM-109", "method": "PUT", "path": "/bookings/exam-EXAM-109", "status_code": 201, "duration_ms": 13.1, "outcome": "success"}
+{"timestamp": "2026-12-14T14:06:09.070Z", "level": "INFO", "service": "exam-scheduler", "event": "outgoing_attempt", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "PUT /bookings/exam-EXAM-109", "attempt_number": 1, "max_attempts": 4, "outcome": "response", "status_code": 201, "duration_ms": 19.2}
+{"timestamp": "2026-12-14T14:06:09.070Z", "level": "INFO", "service": "exam-scheduler", "event": "booking_confirmed", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "PUT /bookings", "booking_id": "exam-EXAM-109", "room_id": "R20", "status_code": 201, "outcome": "booked"}
+{"timestamp": "2026-12-14T14:06:09.070Z", "level": "INFO", "service": "exam-scheduler", "event": "exam_result", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "status_code": 201, "outcome": "success", "attempts_total": 3, "retries_used": 0}
+{"timestamp": "2026-12-14T14:06:09.081Z", "level": "INFO", "service": "exam-scheduler", "event": "idempotency_saved", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "outcome": "saved", "status_code": 201, "booking_id": "exam-EXAM-109"}
+{"timestamp": "2026-12-14T14:06:09.092Z", "level": "WARNING", "service": "exam-scheduler", "event": "reply_lost_simulated", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "outcome": "reply_withheld", "status_code": 201, "hold_seconds": 6.0}
+{"timestamp": "2026-12-14T14:06:10.016Z", "level": "WARNING", "service": "exams-cli", "event": "client_attempt", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "attempt_number": 1, "max_attempts": 4, "duration_ms": 1002.2, "outcome": "failed", "failure_reason": "timeout", "status_code": null, "error_type": "ReadTimeout"}
+{"timestamp": "2026-12-14T14:06:10.016Z", "level": "WARNING", "service": "exams-cli", "event": "retry_scheduled", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "attempt_number": 1, "next_attempt_number": 2, "failure_reason": "timeout", "backoff_seconds": 0.5}
+{"timestamp": "2026-12-14T14:06:10.524Z", "level": "INFO", "service": "exam-scheduler", "event": "idempotency_replay", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "outcome": "replayed", "status_code": 201, "booking_id": "exam-EXAM-109", "original_request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47"}
+{"timestamp": "2026-12-14T14:06:10.525Z", "level": "INFO", "service": "exam-scheduler", "event": "http_request", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "method": "POST", "path": "/exams", "status_code": 201, "duration_ms": 5.5, "outcome": "success"}
+{"timestamp": "2026-12-14T14:06:10.526Z", "level": "INFO", "service": "exams-cli", "event": "client_attempt", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "attempt_number": 2, "max_attempts": 4, "status_code": 201, "duration_ms": 9.8, "outcome": "response"}
+{"timestamp": "2026-12-14T14:06:10.527Z", "level": "INFO", "service": "exams-cli", "event": "operation_result", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "status_code": 201, "outcome": "new", "recovered": true, "duration_ms": 1513.0, "attempts": 2, "room_id": "R20"}
+{"timestamp": "2026-12-14T14:06:15.099Z", "level": "INFO", "service": "exam-scheduler", "event": "http_request", "request_id": "1573b520-1d9e-44a3-8a27-a677981ccb47", "exam_id": "EXAM-109", "idempotency_key": "lab5-exam-EXAM-109", "operation": "POST /exams", "method": "POST", "path": "/exams", "status_code": 201, "duration_ms": 83.6, "outcome": "success", "withheld_reply_ms": 6000}

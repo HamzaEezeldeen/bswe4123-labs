@@ -1,0 +1,142 @@
+[PASS] CLI: rooms: exit code | expected=0 actual=0
+[PASS] CLI: rooms: lists R20 and R100 | expected="contains 'R100'" actual='contains'
+[PASS] CLI: rooms: shows capacity header | expected="contains 'CAPACITY'" actual='contains'
+[PASS] CLI: schedule: exit code | expected=0 actual=0
+[PASS] CLI: schedule: NEW outcome | expected="contains 'NEW'" actual='contains'
+[PASS] CLI: schedule: HTTP 201 | expected="contains 'http=201'" actual='contains'
+[PASS] CLI: schedule: prints deterministic key | expected="contains 'key=lab5-exam-EXAM-301'" actual='contains'
+[PASS] CLI: schedule: request ID printed equals request ID logged | expected=True actual=True
+[PASS] CLI: schedule again: exit code | expected=0 actual=0
+[PASS] CLI: schedule again: REPLAYED outcome | expected="contains 'REPLAYED'" actual='contains'
+[PASS] CLI: schedule again: still exactly one booking | expected=1 actual=1
+[PASS] CLI: show: exit code | expected=0 actual=0
+[PASS] CLI: show: SCHEDULED | expected="contains 'SCHEDULED'" actual='contains'
+[PASS] CLI: show: room printed | expected="contains 'room=R20'" actual='contains'
+[PASS] CLI: show unknown exam: exit code | expected=1 actual=1
+[PASS] CLI: show unknown exam: EXAM_NOT_FOUND | expected="contains 'EXAM_NOT_FOUND'" actual='contains'
+[PASS] CLI: invalid input (rejected locally): exit code | expected=2 actual=2
+[PASS] CLI: invalid input: all errors shown (exam_id) | expected="contains '- exam_id:'" actual='contains'
+[PASS] CLI: invalid input: all errors shown (course_code) | expected="contains '- course_code:'" actual='contains'
+[PASS] CLI: invalid input: all errors shown (date) | expected="contains '- date:'" actual='contains'
+[PASS] CLI: invalid input: all errors shown (end_hour) | expected="contains '- end_hour:'" actual='contains'
+[PASS] CLI: invalid input: all errors shown (num_students) | expected="contains '- num_students:'" actual='contains'
+[PASS] CLI: invalid input: no request was sent | expected=0 actual=0
+[PASS] CLI: server-side validation: HTTP 422 | expected="contains 'http=422'" actual='contains'
+[PASS] CLI: server-side validation: all errors shown (exam_id) | expected="contains '- exam_id:'" actual='contains'
+[PASS] CLI: server-side validation: all errors shown (course_code) | expected="contains '- course_code:'" actual='contains'
+[PASS] CLI: server-side validation: all errors shown (date) | expected="contains '- date:'" actual='contains'
+[PASS] CLI: server-side validation: all errors shown (end_hour) | expected="contains '- end_hour:'" actual='contains'
+[PASS] CLI: server-side validation: all errors shown (num_students) | expected="contains '- num_students:'" actual='contains'
+[PASS] CLI: missing arguments: argparse exit code | expected=2 actual=2
+[PASS] CLI: negative max-retries: exit code | expected=2 actual=2
+[PASS] CLI: CSV missing column: exit code | expected=2 actual=2
+[PASS] CLI: CSV unknown column: exit code | expected=2 actual=2
+[PASS] CLI: CSV no rows: exit code | expected=2 actual=2
+[PASS] CLI: CSV missing file: exit code | expected=2 actual=2
+[PASS] CLI: error batch: exit code (rejections) | expected=1 actual=1
+[PASS] CLI: error batch: summary counts | expected="contains 'total=6 new=3'" actual='contains'
+[PASS] CLI: error batch: rejected counted | expected="contains 'rejected=3'" actual='contains'
+[PASS] CLI: error batch: duplicate reported | expected="contains 'skipped-duplicates=1'" actual='contains'
+[PASS] CLI: error batch: 409 reason shown | expected="contains 'NO_ROOM_AVAILABLE'" actual='contains'
+[PASS] CLI: error batch: invalid row shows all its errors | expected="contains '- num_students:'" actual='contains'
+[PASS] CLI: error batch: bookings = 3 (EXAM-201, 202, 204 only) | expected=4 actual=4
+[PASS] Unknown/Retry: unreachable scheduler (with key): exit code | expected=3 actual=3
+[PASS] Unknown/Retry: unreachable scheduler (with key): prints unknown | expected="contains 'UNKNOWN'" actual='contains'
+[PASS] Unknown/Retry: unreachable scheduler (with key): number of POST attempts | expected=3 actual=3
+[PASS] Unknown/Retry: unreachable scheduler (with key): retry_skipped logged | expected=False actual=False
+[PASS] Unknown/Retry: unreachable scheduler (with key): one request ID for all attempts | expected=1 actual=1
+[PASS] Unknown/Retry: unreachable scheduler (without key): exit code | expected=3 actual=3
+[PASS] Unknown/Retry: unreachable scheduler (without key): prints unknown | expected="contains 'UNKNOWN'" actual='contains'
+[PASS] Unknown/Retry: unreachable scheduler (without key): number of POST attempts | expected=1 actual=1
+[PASS] Unknown/Retry: unreachable scheduler (without key): retry_skipped logged | expected=True actual=True
+[PASS] Unknown/Retry: unreachable scheduler (without key): one request ID for all attempts | expected=1 actual=1
+[PASS] Unknown/Retry: exponential backoff of the client | expected=[0.1, 0.2, 0.4] actual=[0.1, 0.2, 0.4]
+[PASS] Unknown/Retry: rooms with unreachable scheduler: exit code | expected=3 actual=3
+[PASS] Idempotency: first request with new key: status | expected=201 actual=201
+[PASS] Idempotency: first request: Idempotency-Replayed | expected='false' actual='false'
+[PASS] Idempotency: same key + same body: status (saved answer) | expected=201 actual=201
+[PASS] Idempotency: same key + same body: Idempotency-Replayed | expected='true' actual='true'
+[PASS] Idempotency: replay: same room as the first answer | expected='R20' actual='R20'
+[PASS] Idempotency: replay: original request ID header | expected='bf41495f-1a13-4327-be68-605d75ce466b' actual='bf41495f-1a13-4327-be68-605d75ce466b'
+[PASS] Idempotency: replay: exactly one booking | expected=1 actual=1
+[PASS] Idempotency: canonical comparison (other key order/whitespace) replays | expected='true' actual='true'
+[PASS] Idempotency: same key + different body: status | expected=422 actual=422
+[PASS] Idempotency: same key + different body: error code | expected='IDEMPOTENCY_KEY_REUSED' actual='IDEMPOTENCY_KEY_REUSED'
+[PASS] Idempotency: same key + different body: explanation | expected="contains 'different request body'" actual='contains'
+[PASS] Idempotency: same key + different body: booking untouched | expected=1 actual=1
+[PASS] Idempotency: invalid key characters: status | expected=422 actual=422
+[PASS] Idempotency: 10 concurrent identical requests: all status 201 | expected=[201, 201, 201, 201, 201, 201, 201, 201, 201, 201] actual=[201, 201, 201, 201, 201, 201, 201, 201, 201, 201]
+[PASS] Idempotency: 10 concurrent requests: exactly one executed (Replayed: false) | expected=1 actual=1
+[PASS] Idempotency: 10 concurrent requests: one booking | expected=1 actual=1
+[PASS] Idempotency: 10 concurrent requests: one room | expected=1 actual=1
+[PASS] Idempotency: replay after scheduler restart: Replayed | expected='true' actual='true'
+[PASS] Idempotency: replay after restart: still one booking | expected=1 actual=1
+[PASS] Idempotency: no key, same exam: no second booking (status 200) | expected=200 actual=200
+[PASS] Idempotency: no key: still one booking | expected=1 actual=1
+[PASS] Idempotency: GET /config shows lost-reply mode off | expected=0 actual=0
+[PASS] LostReply: reply lost, no retries: exit code (unknown) | expected=3 actual=3
+[PASS] LostReply: reply lost, no retries: prints UNKNOWN | expected="contains 'UNKNOWN'" actual='contains'
+[PASS] LostReply: reply lost: but the booking exists (commit happened first) | expected=1 actual=1
+[PASS] LostReply: rerun same command: exit code | expected=0 actual=0
+[PASS] LostReply: rerun same command: REPLAYED | expected="contains 'REPLAYED'" actual='contains'
+[PASS] LostReply: rerun: still exactly one booking | expected=1 actual=1
+[PASS] LostReply: reply lost, retries enabled: exit code | expected=0 actual=0
+[PASS] LostReply: reply lost, retries enabled: NEW (recovered) | expected="contains 'recovered after a lost reply'" actual='contains'
+[PASS] LostReply: retried exam: exactly one booking | expected=1 actual=1
+[PASS] LostReply: client made 2 attempts | expected=2 actual=2
+[PASS] LostReply: client: same request ID on every attempt | expected=1 actual=1
+[PASS] LostReply: client: same Idempotency-Key on every attempt | expected={'lab5-exam-EXAM-502'} actual={'lab5-exam-EXAM-502'}
+[PASS] LostReply: scheduler: same request ID reached it | expected=True actual=True
+[PASS] LostReply: booking service: same request ID reached it | expected=True actual=True
+[PASS] LostReply: booking service: Idempotency-Key forwarded | expected={'lab5-exam-EXAM-502'} actual={'lab5-exam-EXAM-502'}
+[PASS] LostReply: scheduler logged idempotency_saved | expected=1 actual=1
+[PASS] LostReply: scheduler logged reply_lost_simulated | expected=1 actual=1
+[PASS] LostReply: scheduler logged idempotency_replay | expected=1 actual=1
+[PASS] LostReply: booking created exactly once (booking log) | expected=1 actual=1
+[PASS] LostReply: reply was lost AFTER the result was saved | expected=True actual=True
+[PASS] LostReply: JSON log fields present in every client record | expected=[] actual=[]
+[PASS] LostReply: JSON log fields present in every scheduler record | expected=[] actual=[]
+[PASS] LostReply: JSON log fields present in every booking record | expected=[] actual=[]
+[PASS] LostReply: scheduler request summaries have operation/status/duration/outcome | expected=[] actual=[]
+[PASS] LostReply: booking request summaries have operation/status/duration/outcome | expected=[] actual=[]
+[PASS] LostReply: client operation_result has duration/attempts/outcome | expected=True actual=True
+[PASS] LostReply: services identify themselves | expected={'exam-scheduler', 'booking-service'} actual={'exam-scheduler', 'booking-service'}
+[PASS] Batch: exams_sample.csv has at least 30 exams | expected=True actual=True
+[PASS] Batch: exam IDs are unique | expected=32 actual=32
+[PASS] Batch: keys are deterministic (derived from exam ID) | expected='lab5-exam-EXAM-101' actual='lab5-exam-EXAM-101'
+[PASS] Batch: every sample row passes client validation | expected=[] actual=[]
+[PASS] Batch: E0 batch: exit code | expected=0 actual=0
+[PASS] Batch: E0 batch: all exams new | expected=32 actual=32
+[PASS] Batch: E0 bookings (authoritative): one per exam | expected={'bookings': 32, 'max': 1} actual={'bookings': 32, 'max': 1}
+[PASS] Batch: E0 client logs carry the deterministic keys | expected={'lab5-exam-EXAM-117', 'lab5-exam-EXAM-129', 'lab5-exam-EXAM-127', 'lab5-exam-EXAM-104', 'lab5-exam-EXAM-123', 'lab5-exam-EXAM-113', 'lab5-exam-EXAM-101', 'lab5-exam-EXAM-126', 'lab5-exam-EXAM-118', 'lab5-exam-EXAM-102', 'lab5-exam-EXAM-124', 'lab5-exam-EXAM-112', 'lab5-exam-EXAM-119', 'lab5-exam-EXAM-103', 'lab5-exam-EXAM-116', 'lab5-exam-EXAM-128', 'lab5-exam-EXAM-107', 'lab5-exam-EXAM-122', 'lab5-exam-EXAM-132', 'lab5-exam-EXAM-130', 'lab5-exam-EXAM-105', 'lab5-exam-EXAM-110', 'lab5-exam-EXAM-115', 'lab5-exam-EXAM-114', 'lab5-exam-EXAM-106', 'lab5-exam-EXAM-121', 'lab5-exam-EXAM-109', 'lab5-exam-EXAM-120', 'lab5-exam-EXAM-108', 'lab5-exam-EXAM-131', 'lab5-exam-EXAM-111', 'lab5-exam-EXAM-125'} actual={'lab5-exam-EXAM-117', 'lab5-exam-EXAM-129', 'lab5-exam-EXAM-127', 'lab5-exam-EXAM-104', 'lab5-exam-EXAM-123', 'lab5-exam-EXAM-113', 'lab5-exam-EXAM-101', 'lab5-exam-EXAM-126', 'lab5-exam-EXAM-118', 'lab5-exam-EXAM-102', 'lab5-exam-EXAM-124', 'lab5-exam-EXAM-112', 'lab5-exam-EXAM-119', 'lab5-exam-EXAM-103', 'lab5-exam-EXAM-116', 'lab5-exam-EXAM-128', 'lab5-exam-EXAM-107', 'lab5-exam-EXAM-122', 'lab5-exam-EXAM-132', 'lab5-exam-EXAM-130', 'lab5-exam-EXAM-105', 'lab5-exam-EXAM-110', 'lab5-exam-EXAM-115', 'lab5-exam-EXAM-114', 'lab5-exam-EXAM-106', 'lab5-exam-EXAM-121', 'lab5-exam-EXAM-109', 'lab5-exam-EXAM-120', 'lab5-exam-EXAM-108', 'lab5-exam-EXAM-131', 'lab5-exam-EXAM-111', 'lab5-exam-EXAM-125'}
+[PASS] Interrupt/Resume: client was really killed before finishing | expected=True actual=True
+[PASS] Interrupt/Resume: run 2: exit code | expected=0 actual=0
+[PASS] Interrupt/Resume: run 2: previously booked exams are REPLAYED | expected=17 actual=17
+[PASS] Interrupt/Resume: run 2: remaining exams scheduled as NEW | expected=15 actual=15
+[PASS] Interrupt/Resume: after resume: one booking per exam | expected={'bookings': 32, 'max': 1} actual={'bookings': 32, 'max': 1}
+[PASS] LostReplyBatch: some replies were really lost after commit | expected=True actual=True
+[PASS] LostReplyBatch: no unknown / rejected final outcomes | expected={'unknown': 0, 'rejected': 0} actual={'unknown': 0, 'rejected': 0}
+[PASS] LostReplyBatch: every lost reply was recovered by a retry | expected=9 actual=9
+[PASS] LostReplyBatch: no exam has two bookings | expected={'bookings': 32, 'max': 1} actual={'bookings': 32, 'max': 1}
+[PASS] LostReplyBatch: saved idempotency results = exams | expected=32 actual=32
+[PASS] LostReplyBatch: a real cross-service trace was found | expected=True actual=True
+[PASS] LostReplyBatch: trace spans client, scheduler and booking service | expected={'exam-scheduler', 'exams-cli', 'booking-service'} actual={'exam-scheduler', 'exams-cli', 'booking-service'}
+[PASS] LostReplyBatch: trace: one request ID on all lines | expected={'f9eaecfe-a46a-4afb-adf3-0b752561efba'} actual={'f9eaecfe-a46a-4afb-adf3-0b752561efba'}
+[PASS] Metrics: nearest-rank p50 of 1..100 | expected=50 actual=50
+[PASS] Metrics: nearest-rank p95 of 1..100 | expected=95 actual=95
+[PASS] Metrics: percentile of one value | expected=7 actual=7
+[PASS] Metrics: E0 client: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E0 scheduler: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E0 booking: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E0 scheduler_attempts: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E0 booking_attempts: p95 >= p50 (n=112) | expected=True actual=True
+[PASS] Metrics: E0: one client sample per exam | expected=32 actual=32
+[PASS] Metrics: E2 client: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E2 scheduler: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E2 booking: p95 >= p50 (n=32) | expected=True actual=True
+[PASS] Metrics: E2 scheduler_attempts: p95 >= p50 (n=41) | expected=True actual=True
+[PASS] Metrics: E2 booking_attempts: p95 >= p50 (n=112) | expected=True actual=True
+[PASS] Metrics: E2: one client sample per exam | expected=32 actual=32
+[PASS] Metrics: E2 scheduler per-exam samples = exams | expected=32 actual=32
+
+Total: 140 | Passed: 140 | Failed: 0
