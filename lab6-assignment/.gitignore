@@ -1,0 +1,17 @@
+# generated at runtime - never committed
+*.log
+logs/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.db
+*.db-wal
+*.db-shm
+notifications.txt
+timetable.json
+*.tmp
+test_output.txt
