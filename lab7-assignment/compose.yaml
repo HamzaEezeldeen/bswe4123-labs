@@ -1,0 +1,135 @@
+# Lab 7: the whole exam system.   docker compose up --build -d
+name: lab7
+
+x-messaging: &messaging
+  RABBITMQ_URL: amqp://${RABBITMQ_USER:?copy .env.example to .env}:${RABBITMQ_PASSWORD:?copy .env.example to .env}@rabbitmq:5672/
+  RETRY_DELAYS: ${RETRY_DELAYS:-0.5,1.0,2.0}
+  RECONNECT_BASE_SECONDS: ${RECONNECT_BASE_SECONDS:-1}
+  RECONNECT_MAX_SECONDS: ${RECONNECT_MAX_SECONDS:-10}
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq                      # keeps the node name (and its data) stable
+    user: rabbitmq                          # non-root, and the health check cannot create a root-owned cookie
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?copy .env.example to .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?copy .env.example to .env}
+    ports:
+      - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"     # management UI only; AMQP stays internal
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  room-booking:
+    build:
+      context: ./room-booking
+      additional_contexts:
+        shared: ./shared
+    image: lab7-room-booking:latest
+    environment:
+      BOOKING_DB_PATH: /app/data/bookings.db
+      SEED_ROOMS: ${SEED_ROOMS:-R20:Building A:20,R40a:Building B:40,R40b:Building B:40,R100:Main Hall:100}
+      BOOKING_FAILURE_RATE: ${BOOKING_FAILURE_RATE:-0}
+    expose:
+      - "8001"
+    volumes:
+      - booking-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health/ready', timeout=4)"]
+      interval: 5s
+      timeout: 6s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  scheduler:
+    build:
+      context: ./scheduler
+      additional_contexts:
+        shared: ./shared
+    image: lab7-scheduler:latest
+    environment:
+      <<: *messaging
+      ROOM_BOOKING_SERVICE_URL: http://room-booking:8001
+      SCHEDULER_DB_PATH: /app/data/scheduler.db
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-1.0}
+      MAX_RETRIES: ${MAX_RETRIES:-3}
+      BACKOFF_BASE_SECONDS: ${BACKOFF_BASE_SECONDS:-0.5}
+      READINESS_TIMEOUT_SECONDS: ${READINESS_TIMEOUT_SECONDS:-2}
+    ports:
+      - "127.0.0.1:${SCHEDULER_PORT:-8004}:8000"
+    volumes:
+      - scheduler-data:/app/data
+    depends_on:
+      room-booking:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=4)"]
+      interval: 5s
+      timeout: 6s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  notifier:                                   # no container_name: it can be scaled
+    build:
+      context: ./notifier
+      additional_contexts:
+        shared: ./shared
+    image: lab7-notifier:latest
+    environment:
+      <<: *messaging
+      DATA_DIR: /app/data
+      NOTIFIER_FAILURE_RATE: ${NOTIFIER_FAILURE_RATE:-0}
+      NOTIFIER_DELAY_SECONDS: ${NOTIFIER_DELAY_SECONDS:-0}
+    volumes:
+      - notifier-data:/app/data              # shared by all replicas (dedup table + outbox file)
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(0 if time.time() - os.path.getmtime('/tmp/consumer.ready') < 10 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  timetable:
+    build:
+      context: ./timetable
+      additional_contexts:
+        shared: ./shared
+    image: lab7-timetable:latest
+    environment:
+      <<: *messaging
+      DATA_DIR: /app/data
+      TIMETABLE_FAILURE_RATE: ${TIMETABLE_FAILURE_RATE:-0}
+    volumes:
+      - timetable-data:/app/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(0 if time.time() - os.path.getmtime('/tmp/consumer.ready') < 10 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  rabbitmq-data:
+  booking-data:
+  scheduler-data:
+  notifier-data:
+  timetable-data:

@@ -1,0 +1,19 @@
+# build context exclusions
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+logs/
+.env
+*.db
+*.db-wal
+*.db-shm
+data/
+notifications.txt
+timetable.json
+evidence/
+*.tmp
+Dockerfile
+.dockerignore

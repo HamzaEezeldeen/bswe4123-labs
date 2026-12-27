@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+logs/
+data/
+*.db
+*.db-wal
+*.db-shm
+notifications.txt
+timetable.json
+evidence/
+*.tmp
